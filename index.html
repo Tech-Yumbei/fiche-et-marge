@@ -27,15 +27,15 @@
     <div class="calc" aria-label="Calculateur">
       <p class="q">1 · Votre plat</p>
       <div class="choix" data-cle="plat" role="group"><button type="button" value="0" aria-pressed="true">🍟 Frites fraîches</button><button type="button" value="1" aria-pressed="false">🍟 Frites surgelées</button><button type="button" value="2" aria-pressed="false">🍆 Ratatouille</button><button type="button" value="3" aria-pressed="false">🥔 Gratin dauphinois</button><button type="button" value="4" aria-pressed="false">🍎 Tarte aux pommes</button><button type="button" value="5" aria-pressed="false">🍓 Tarte aux fraises</button></div>
-      <p class="q">2 · Portions vendues par jour</p>
-      <div class="choix" data-cle="jour" role="group"><button type="button" value="30" aria-pressed="false">30</button><button type="button" value="50" aria-pressed="true">50</button><button type="button" value="100" aria-pressed="false">100</button><button type="button" value="200" aria-pressed="false">200</button></div>
+      <label class="q" for="a-jour">2 · Portions vendues par jour : <b class="valeur" id="a-jour-val">50</b></label>
+      <input class="curseur" type="range" id="a-jour" min="10" max="300" step="10" value="50">
       <div class="res" aria-live="polite">
         <div class="petit" style="margin:0">Coût matière sur 30 jours</div>
         <div class="gros" id="a-mois">833 €</div>
         <div class="petit" style="margin-bottom:0"><span id="a-part">0,56 €</span> par <span id="a-unite">portion</span> · prix de vente conseillé HT <b id="a-vente" style="color:#fff">2,22 €</b></div>
       </div>
       <div class="boutons">
-        <a class="btn orange" href="https://tally.so/r/ArdZoz?source=accueil" target="_blank" rel="noopener">Recevoir le prix du jour</a>
+        <a class="btn orange" href="https://tally.so/r/ArdZoz?source=accueil" target="_blank" rel="noopener" data-tally-open="ArdZoz" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-source="accueil">Recevoir le prix du jour</a>
         <a class="btn blanc" id="a-lien" href="fiche-technique-frites-maison.html">Voir la fiche technique</a>
       </div>
     </div>
@@ -60,6 +60,7 @@
   </section>
 </main>
 <footer><div class="page">Fiche &amp; Marge : fiches techniques et coûts de revient pour les restaurants et pâtisseries. Prix HT indicatifs de décembre 2026, hors main-d'œuvre et énergie.<br>Partenaire : <a href="https://www.aubiafoods.com/">Aubia</a>, fruits et légumes livrés à Paris et en petite couronne (92, 93, 94). · <a href="mentions-legales.html">Mentions légales</a></div></footer>
+<script async src="https://tally.so/widgets/embed.js"></script>
 <script>
 const plats = [{"label":"🍟 Frites fraîches","part":0.5555,"vente":2.222,"unite":"portion","lien":"fiche-technique-frites-maison.html"},{"label":"🍟 Frites surgelées","part":0.6941,"vente":2.7763,"unite":"portion","lien":"fiche-technique-frites-maison.html"},{"label":"🍆 Ratatouille","part":0.8863,"vente":3.1022,"unite":"portion","lien":"fiche-technique-ratatouille.html"},{"label":"🥔 Gratin dauphinois","part":0.4662,"vente":1.6317,"unite":"portion","lien":"fiche-technique-gratin-dauphinois.html"},{"label":"🍎 Tarte aux pommes","part":0.4866,"vente":1.9464,"unite":"part","lien":"fiche-technique-tarte-aux-pommes.html"},{"label":"🍓 Tarte aux fraises","part":1.2006,"vente":4.8025,"unite":"part","lien":"fiche-technique-tarte-aux-fraises.html"}];
 const etat = { plat: 0, jour: 50 };
@@ -77,6 +78,11 @@ document.querySelectorAll('.calc .choix').forEach(g => g.addEventListener('click
   g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   etat[g.dataset.cle] = +b.value; afficher();
 }));
+document.getElementById('a-jour').addEventListener('input', e => {
+  etat.jour = +e.target.value;
+  document.getElementById('a-jour-val').textContent = etat.jour;
+  afficher();
+});
 afficher();
 </script>
 </body>
