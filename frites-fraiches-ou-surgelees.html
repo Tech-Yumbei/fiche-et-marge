@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frites fraîches ou surgelées : laquelle coûte le moins par portion ?</title>
+<meta name="description" content="Comparatif du coût par portion des frites surgelées, des frites fraîches déjà taillées et des pommes de terre à tailler, avec les prix pro de décembre 2026.">
+<link rel="canonical" href="https://tech-yumbei.github.io/fiche-et-marge/frites-fraiches-ou-surgelees.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="haut"><nav class="page">
+  <a class="logo" href="./">Fiche <i>&amp;</i> Marge</a>
+  <span><a href="./#plats">Les plats</a><a href="prix-du-mois.html">Prix du mois</a></span>
+</nav></header>
+<main class="page">
+
+  <p class="fil"><a href="./">Accueil</a> › Comparatifs</p>
+  <section class="entete">
+    <div>
+      <h1>Frites fraîches ou surgelées : <i>laquelle coûte le moins ?</i></h1>
+      <p class="chapo">Pour une portion de 250 g servis, les frites surgelées reviennent à environ <strong>0,69 €</strong> de matière, contre <strong>0,56 €</strong> pour des frites fraîches déjà taillées. Huile de friture comprise, avec les prix de décembre 2026.</p>
+    </div>
+    <img class="photo grande" src="photos/frites-maison.jpg" alt="Frites maison" width="1152" height="864" loading="eager">
+  </section>
+
+  <section>
+    <table class="tableau"><tbody>
+      <tr><th>Vous partez de</th><th class="num">Prix au kilo</th><th class="num">Coût par portion</th></tr>
+      <tr><td><b>Frites surgelées</b><br><small>Pas de préparation, mais le prix au kilo le plus élevé et un goût plus standard.</small></td><td class="num">2,00 €</td><td class="num"><b>0,69 €</b></td></tr><tr><td><b>Frites fraîches déjà taillées</b><br><small>Le goût du frais, sans épluchage : il suffit de rincer, sécher et frire.</small></td><td class="num">1,35 €</td><td class="num"><b>0,56 €</b></td></tr><tr><td><b>Pommes de terre à tailler</b><br><small>Le moins cher à l'achat, mais il faut compter l'épluchage et la taille.</small></td><td class="num">0,70 €</td><td class="num"><b>0,40 €</b></td></tr>
+    </tbody></table>
+    <p class="petit">Prix moyens des <a href="prix-du-mois.html">fourchettes de décembre 2026</a>. Le prix des frites surgelées est une estimation du marché pro (sac de 2,5 kg). Précuites, elles perdent moins de poids à la friture : on en compte environ 2,9 kg pour 10 portions, contre 3,3 kg de frites fraîches. Hors main-d'œuvre et énergie.</p>
+  </section>
+
+  <section class="calc" aria-label="Calculateur">
+    <div>
+      <h2>Combien vous coûtent vos frites par mois ?</h2>
+      <p class="q">Portions de frites par jour</p>
+      <div class="choix" data-cle="jour" role="group"><button type="button" value="30" aria-pressed="false">30</button><button type="button" value="50" aria-pressed="true">50</button><button type="button" value="100" aria-pressed="false">100</button><button type="button" value="200" aria-pressed="false">200</button></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <div>Sur 30 jours</div>
+      <table><tbody id="r-mois"></tbody></table>
+      <div class="petit" id="r-ecart"></div>
+      <a class="btn" href="https://tally.so/r/ArdZoz?source=frites-fraiches-ou-surgelees" target="_blank" rel="noopener">Recevoir le prix du jour</a>
+    </div>
+  </section>
+
+  <section class="encart">
+    <div><h2>Goûtez les frites fraîches</h2><p>Notre partenaire Aubia offre 2 kg de frites fraîches pour goûter, sans engagement. Écrivez FRITES sur WhatsApp au 07 70 80 80 38.</p></div>
+    <a class="btn" href="https://wa.me/33770808038?text=FRITES" target="_blank" rel="noopener">Écrire FRITES sur WhatsApp</a>
+  </section>
+  <section class="texte">
+    <h2>Ce que le prix ne dit pas</h2>
+    <ul>
+      <li><b>Le goût :</b> des frites fraîches, croustillantes dehors et fondantes dedans, se remarquent et se vendent plus cher.</li>
+      <li><b>Le temps :</b> partir de pommes de terre demande l'épluchage et la taille. Les frites fraîches déjà taillées suppriment cette étape.</li>
+      <li><b>La conservation :</b> les frites fraîches se gardent quelques jours au froid positif ; les surgelées, plusieurs mois au congélateur.</li>
+    </ul>
+    <p>La recette complète est dans la <a href="fiche-technique-frites-maison.html">fiche technique des frites maison</a>.</p>
+  </section>
+</main>
+<footer><div class="page">Fiche &amp; Marge : fiches techniques et coûts de revient pour les restaurants et pâtisseries. Prix HT indicatifs de décembre 2026, hors main-d'œuvre et énergie.<br>Partenaire : <a href="https://www.aubiafoods.com/">Aubia</a>, fruits et légumes livrés à Paris et en petite couronne (92, 93, 94). · <a href="mentions-legales.html">Mentions légales</a></div></footer>
+<script>
+const cout = {"Frites surgelées":0.6940707964601771,"Frites fraîches déjà taillées":0.5555,"Pommes de terre à tailler":0.39874999999999994};
+const euro = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+function afficher(jour) {
+  const m = Object.fromEntries(Object.entries(cout).map(([nom, c]) => [nom, c * jour * 30]));
+  document.getElementById('r-mois').innerHTML = Object.entries(m).map(([nom, v]) => '<tr><td>' + nom + '</td><td class="num"><b>' + euro(v) + '</b></td></tr>').join('');
+  const [s, f] = Object.values(m);
+  document.getElementById('r-ecart').textContent = f < s ? 'Les frites fraîches taillées vous font économiser ' + euro(s - f) + ' par mois.' : 'Les frites fraîches taillées coûtent ' + euro(f - s) + ' de plus par mois que les surgelées.';
+}
+document.querySelector('.choix').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  afficher(+b.value);
+});
+afficher(50);
+</script>
+</body>
+</html>

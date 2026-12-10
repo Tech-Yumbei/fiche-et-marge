@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tech-yumbei.github.io/fiche-et-marge/sitemap.xml

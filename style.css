@@ -1,0 +1,84 @@
+:root {
+  --creme: #fbf7f0;
+  --encre: #33302b;
+  --gris: #8a8478;
+  --framboise: #c2485e;
+  --rose: #fbf0f1;
+  --sable: #f5efe6;
+  --ligne: #ece4d8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--creme); color: var(--encre); font: 17px/1.6 Inter, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--framboise); }
+h1, h2, .logo, .gros { font-family: "Playfair Display", Georgia, serif; }
+h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 0 0 16px; }
+h1 i, .logo i { color: var(--framboise); }
+h2 { font-size: clamp(24px, 3.5vw, 30px); margin: 0 0 16px; }
+.page { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+section { margin: 48px 0; }
+
+/* En-tête */
+.haut nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 20px; }
+.logo { font-size: 26px; font-weight: 800; text-decoration: none; color: var(--encre); }
+.haut nav span a { color: var(--encre); text-decoration: none; margin-left: 20px; font-size: 15px; }
+.fil { font-size: 14px; color: var(--gris); margin: 8px 0 0; }
+.fil a { color: var(--gris); }
+
+/* Photos des plats (emoji de secours si la photo manque) */
+.photo { display: grid; place-items: center; font-size: 56px; background: var(--sable); border-radius: 20px; aspect-ratio: 4 / 3; }
+img.photo { width: 100%; height: auto; object-fit: cover; display: block; }
+.photo.grande { font-size: 110px; background: linear-gradient(135deg, #f6c9cf, #f3e3c3 60%, #cfe3c6); }
+
+/* Accueil */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; background: linear-gradient(135deg, #f6c9cf, #f3e3c3 60%, #cfe3c6); border-radius: 28px; padding: 32px; margin-top: 8px; }
+.hero .photo { order: 2; font-size: 120px; background: rgba(255,255,255,.35); }
+.encart { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--rose); border-radius: 24px; padding: 28px; }
+.encart h2 { margin-bottom: 4px; }
+.encart p { margin: 0; }
+
+/* Cartes plats */
+.cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+.carte { text-decoration: none; color: var(--encre); }
+.carte .photo { margin-bottom: 10px; transition: transform .2s; }
+.carte:hover .photo { transform: scale(1.03); }
+.carte b { display: block; font-family: "Playfair Display", serif; font-size: 19px; }
+.carte small { color: var(--gris); }
+
+/* Page plat */
+.entete { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; margin-top: 16px; }
+.chapo { font-size: 19px; }
+.btn { display: inline-block; background: var(--encre); color: #fff; padding: 14px 26px; border-radius: 99px; text-decoration: none; font-weight: 600; }
+.btn:hover { background: var(--framboise); }
+
+.calc { background: #fff; border-radius: 28px; padding: 30px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; box-shadow: 0 8px 30px rgba(51,48,43,.06); }
+.q { font-weight: 600; margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+.choix { display: flex; gap: 8px; flex-wrap: wrap; }
+.choix button { font: inherit; font-size: 16px; border: 0; background: var(--sable); color: var(--encre); padding: 10px 18px; border-radius: 99px; cursor: pointer; }
+.choix button[aria-pressed="true"] { background: var(--framboise); color: #fff; }
+.choix button:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.res { background: var(--rose); border-radius: 22px; padding: 26px; text-align: center; }
+.gros { font-size: 64px; color: var(--framboise); line-height: 1.1; }
+.petit { font-size: 14px; color: var(--gris); margin: 6px 0 16px; }
+details { margin-top: 14px; text-align: left; }
+summary { cursor: pointer; text-align: center; color: var(--gris); font-size: 15px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 10px; }
+td { padding: 7px 4px; border-bottom: 1px solid var(--ligne); }
+.num { text-align: right; white-space: nowrap; }
+.tableau { background: #fff; border-radius: 16px; overflow: hidden; }
+.tableau td, .tableau th { padding: 12px 16px; }
+.tableau th { text-align: left; font-size: 13px; color: var(--gris); font-weight: 600; }
+.tableau th.num { text-align: right; }
+.tableau small { color: var(--gris); }
+
+.texte { max-width: 720px; }
+.texte li { margin-bottom: 6px; }
+
+footer { border-top: 1px solid var(--ligne); margin-top: 64px; padding: 28px 0; font-size: 14px; color: var(--gris); }
+
+@media (max-width: 760px) {
+  .hero, .entete, .calc { grid-template-columns: 1fr; }
+  .hero .photo { order: 0; font-size: 80px; }
+  .entete span.photo { display: none; }
+  .calc { padding: 20px; }
+  .haut nav span a { margin: 0 16px 0 0; }
+}
