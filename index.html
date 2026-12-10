@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fiche &amp; Marge : coût de revient de vos plats, avec les prix pro du mois</title>
-<meta name="description" content="Combien vous coûte vraiment chaque portion ? Choisissez un plat : coût matière par portion et par mois, prix de vente conseillé, avec les prix pro des fruits et légumes de décembre 2026.">
+<meta name="description" content="Calculez le coût matière, la marge et le ratio matière de vos plats (kebab, pizza, frites, tartes…) avec les prix pro des fruits et légumes déjà remplis. Coût par portion et par mois, avec les prix pro des fruits et légumes de décembre 2026.">
 <link rel="canonical" href="https://tech-yumbei.github.io/fiche-et-marge/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=mxhrh77z">
 </head>
 <body>
 <header class="haut"><nav class="page">
@@ -21,10 +21,15 @@
     <div>
       <span class="pastille">Outil gratuit · sans inscription</span>
       <h1>Combien vous coûte <em>vraiment</em> chaque portion&nbsp;?</h1>
-      <p class="sous">Vous ne connaissez pas votre coût matière ? Nous, on connaît le prix des fruits et légumes. Choisissez un plat, on fait le calcul.</p>
-      <div class="atouts"><span>Prix pro de décembre 2026</span><span>Résultat en euros par mois</span><span>Prix de vente conseillé</span></div>
+      <p class="sous">Vous ne connaissez pas votre coût matière ? Nous, on connaît le prix des fruits et légumes. Choisissez un plat tout prêt, ou composez le vôtre.</p>
+      <div class="atouts"><span>Prix pro de décembre 2026</span><span>Marge et ratio matière</span><span>Résultat en euros par mois</span></div>
     </div>
     <div class="calc" aria-label="Calculateur">
+      <div class="onglets" role="tablist">
+        <button type="button" role="tab" aria-selected="true" aria-controls="pret" data-onglet="pret">⚡ Plats tout prêts</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="mien" data-onglet="mien">✏️ Mon plat</button>
+      </div>
+      <div id="pret" role="tabpanel">
       <p class="q">1 · Votre plat</p>
       <div class="choix" data-cle="plat" role="group"><button type="button" value="0" aria-pressed="true">🍟 Frites fraîches</button><button type="button" value="1" aria-pressed="false">🍟 Frites surgelées</button><button type="button" value="2" aria-pressed="false">🍆 Ratatouille</button><button type="button" value="3" aria-pressed="false">🥔 Gratin dauphinois</button><button type="button" value="4" aria-pressed="false">🍎 Tarte aux pommes</button><button type="button" value="5" aria-pressed="false">🍓 Tarte aux fraises</button></div>
       <label class="q" for="a-jour">2 · Portions vendues par jour : <b class="valeur" id="a-jour-val">50</b></label>
@@ -33,6 +38,36 @@
         <div class="petit" style="margin:0">Coût matière sur 30 jours</div>
         <div class="gros" id="a-mois">833 €</div>
         <div class="petit" style="margin-bottom:0"><span id="a-part">0,56 €</span> par <span id="a-unite">portion</span> · prix de vente conseillé HT <b id="a-vente" style="color:#fff">2,22 €</b></div>
+      </div>
+      </div>
+      <div id="mien" role="tabpanel" hidden>
+        <p class="q">Partir d'un exemple</p>
+        <div class="choix" id="exemples">
+          <button type="button" aria-pressed="true" value="kebab">🥙 Kebab-frites</button>
+          <button type="button" aria-pressed="false" value="pizza">🍕 Pizza légumes</button>
+          <button type="button" aria-pressed="false" value="vide">➕ De zéro</button>
+        </div>
+        <p class="q">1 · Fruits et légumes (prix pro déjà remplis)</p>
+        <div id="lignes"></div>
+        <button type="button" class="ajouter" id="ajouter">+ Ajouter un ingrédient</button>
+        <div class="champs-eur">
+          <label class="champ-eur"><span>2 · Le reste (€)</span><input type="number" id="autres" min="0" step="0.05" inputmode="decimal"><small>viande, pain, fromage, sauce…</small></label>
+          <label class="champ-eur"><span>3 · Prix de vente TTC (€)</span><input type="number" id="vente" min="0" step="0.5" inputmode="decimal"><small>TVA 10 % (sur place ou à emporter)</small></label>
+        </div>
+        <label class="q" for="mien-jour">4 · Portions vendues par jour : <b class="valeur" id="mien-jour-val">50</b></label>
+        <input class="curseur" type="range" id="mien-jour" min="10" max="300" step="10" value="50">
+        <div class="res" aria-live="polite">
+          <div class="petit" style="margin:0">Coût matière par portion</div>
+          <div class="gros" id="m-cout"></div>
+          <div class="chiffres">
+            <div><b id="m-marge"></b><span>marge brute HT</span></div>
+            <div><b id="m-ratio"></b><span>ratio matière</span></div>
+            <div><b id="m-mois"></b><span>matière sur 30 j</span></div>
+          </div>
+          <div class="ratio"><i class="cible" title="objectif 20 à 35 %"></i><i class="curseur-ratio" id="m-curseur"></i></div>
+          <div class="petit" style="margin:0" id="m-avis"></div>
+        </div>
+        <div class="legumes" id="m-legumes"></div>
       </div>
       <div class="boutons">
         <a class="btn orange" href="https://tally.so/r/ArdZoz?source=accueil" target="_blank" rel="noopener" data-tally-open="ArdZoz" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-source="accueil">Recevoir le prix du jour</a>
@@ -63,6 +98,8 @@
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script>
 const plats = [{"label":"🍟 Frites fraîches","part":0.5555,"vente":2.222,"unite":"portion","lien":"fiche-technique-frites-maison.html"},{"label":"🍟 Frites surgelées","part":0.6941,"vente":2.7763,"unite":"portion","lien":"fiche-technique-frites-maison.html"},{"label":"🍆 Ratatouille","part":0.8863,"vente":3.1022,"unite":"portion","lien":"fiche-technique-ratatouille.html"},{"label":"🥔 Gratin dauphinois","part":0.4662,"vente":1.6317,"unite":"portion","lien":"fiche-technique-gratin-dauphinois.html"},{"label":"🍎 Tarte aux pommes","part":0.4866,"vente":1.9464,"unite":"part","lien":"fiche-technique-tarte-aux-pommes.html"},{"label":"🍓 Tarte aux fraises","part":1.2006,"vente":4.8025,"unite":"part","lien":"fiche-technique-tarte-aux-fraises.html"}];
+const PRIX = {"pomme":{"nom":"Pomme (Golden)","min":1.5,"max":2,"rendement":0.8},"citron":{"nom":"Citron jaune","min":1,"max":1.3,"rendement":1},"fraise":{"nom":"Fraise","min":8.1,"max":10.9,"rendement":0.9},"framboise":{"nom":"Framboise","min":15,"max":20.3,"rendement":1},"myrtille":{"nom":"Myrtille","min":14.2,"max":19.2,"rendement":1},"aubergine":{"nom":"Aubergine","min":1.7,"max":2.3,"rendement":0.9},"courgette":{"nom":"Courgette","min":1.6,"max":2.1,"rendement":0.95},"poivron":{"nom":"Poivron rouge","min":2.5,"max":3.4,"rendement":0.8},"tomate":{"nom":"Tomate ronde","min":1.4,"max":1.9,"rendement":0.9},"oignon":{"nom":"Oignon jaune","min":0.6,"max":0.9,"rendement":0.85},"ail":{"nom":"Ail","min":3.2,"max":4.3,"rendement":0.8},"pdt":{"nom":"Pomme de terre Agria (sac 25 kg)","min":0.6,"max":0.8,"rendement":0.8},"frites":{"nom":"Frites fraîches déjà taillées","min":1.1,"max":1.6,"rendement":1},"surgelees":{"nom":"Frites surgelées (sac 2,5 kg, estimation)","min":1.6,"max":2.4,"rendement":1.13},"farine":{"nom":"Farine T55","min":0.9,"max":1.1,"rendement":1},"sucre":{"nom":"Sucre semoule","min":1.1,"max":1.3,"rendement":1},"sucre_glace":{"nom":"Sucre glace","min":1.6,"max":2,"rendement":1},"amande":{"nom":"Poudre d'amande","min":10,"max":12,"rendement":1},"maizena":{"nom":"Maïzena","min":3.5,"max":4.5,"rendement":1},"nappage":{"nom":"Nappage neutre","min":6,"max":8,"rendement":1},"huile_olive":{"nom":"Huile d'olive","min":8,"max":10,"rendement":1},"huile_friture":{"nom":"Huile de friture","min":1.9,"max":2.5,"rendement":1},"beurre":{"nom":"Beurre doux","min":8.5,"max":10.5,"rendement":1},"creme":{"nom":"Crème liquide 35 %","min":3.8,"max":4.8,"rendement":1},"lait":{"nom":"Lait entier","min":0.95,"max":1.15,"rendement":1}};
+const EXEMPLES = {"kebab":{"lignes":[["frites",150],["tomate",40],["oignon",25]],"autres":1.6,"vente":9},"pizza":{"lignes":[["tomate",80],["poivron",40],["courgette",40],["aubergine",40],["oignon",30],["huile_olive",10]],"autres":1.3,"vente":11},"vide":{"lignes":[["tomate",50]],"autres":0,"vente":10}};
 const etat = { plat: 0, jour: 50 };
 const eur = (n, d = 2) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d });
 function afficher() {
@@ -73,7 +110,7 @@ function afficher() {
   document.getElementById('a-vente').textContent = eur(p.vente);
   document.getElementById('a-lien').href = p.lien;
 }
-document.querySelectorAll('.calc .choix').forEach(g => g.addEventListener('click', e => {
+document.querySelectorAll('#pret .choix').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   etat[g.dataset.cle] = +b.value; afficher();
@@ -83,6 +120,59 @@ document.getElementById('a-jour').addEventListener('input', e => {
   document.getElementById('a-jour-val').textContent = etat.jour;
   afficher();
 });
+// Onglets
+const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-onglet]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-onglet]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('pret').hidden = b.dataset.onglet !== 'pret';
+  $('mien').hidden = b.dataset.onglet !== 'mien';
+  $('a-lien').hidden = b.dataset.onglet === 'mien';
+}));
+// Mon plat : prix d'achat par gramme servi = prix moyen ramené au brut (rendement)
+const prixG = id => (PRIX[id].min + PRIX[id].max) / 2 / PRIX[id].rendement / 1000;
+const options = Object.keys(PRIX).map(id => '<option value="' + id + '">' + PRIX[id].nom + '</option>').join('');
+function nouvelleLigne(id, g) {
+  const d = document.createElement('div'); d.className = 'ligne';
+  d.innerHTML = '<select aria-label="Ingrédient">' + options + '</select><input type="number" min="0" step="5" value="' + g + '" aria-label="Grammes par portion" inputmode="numeric"><span class="cout"></span><button type="button" class="x" aria-label="Retirer">×</button>';
+  d.querySelector('select').value = id;
+  $('lignes').append(d);
+}
+function charger(nom) {
+  const ex = EXEMPLES[nom];
+  $('lignes').innerHTML = ''; ex.lignes.forEach(l => nouvelleLigne(l[0], l[1]));
+  $('autres').value = ex.autres.toFixed(2); $('vente').value = ex.vente.toFixed(2);
+  afficherMien();
+}
+function afficherMien() {
+  let fl = 0;
+  $('lignes').querySelectorAll('.ligne').forEach(l => {
+    const c = (+l.querySelector('input').value || 0) * prixG(l.querySelector('select').value);
+    l.querySelector('.cout').textContent = eur(c); fl += c;
+  });
+  const cout = fl + (+$('autres').value || 0), venteHT = (+$('vente').value || 0) / 1.1, jour = +$('mien-jour').value;
+  const ratio = venteHT ? cout / venteHT : 0;
+  $('m-cout').textContent = eur(cout);
+  $('m-marge').textContent = eur(venteHT - cout);
+  $('m-ratio').textContent = Math.round(ratio * 100) + ' %';
+  $('m-mois').textContent = eur(cout * jour * 30, 0);
+  $('m-curseur').style.left = Math.min(98, ratio * 100) + '%';
+  $('m-avis').textContent = ratio > 0.35 ? 'Ratio au-dessus de 35 % : votre prix de vente est un peu juste pour ce plat.'
+    : ratio >= 0.20 ? 'Dans la norme de la restauration (20 à 35 %).' : 'Ratio bas : bonne marge, vérifiez que vos portions sont généreuses.';
+  $('m-legumes').innerHTML = '<b>Vos fruits et légumes : ' + eur(fl) + ' par portion, soit ' + eur(fl * jour * 30, 0) + ' par mois.</b><br>Pour savoir si vous les payez au bon prix, demandez le prix du jour.';
+}
+$('exemples').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('exemples').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  charger(b.value);
+});
+$('lignes').addEventListener('click', e => { if (e.target.closest('.x')) { e.target.closest('.ligne').remove(); afficherMien(); } });
+$('ajouter').addEventListener('click', () => { nouvelleLigne('oignon', 30); afficherMien(); });
+$('mien').addEventListener('input', e => {
+  if (e.target.id === 'mien-jour') $('mien-jour-val').textContent = e.target.value;
+  afficherMien();
+});
+charger('kebab');
+
 afficher();
 </script>
 </body>
