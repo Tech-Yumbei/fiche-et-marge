@@ -3,26 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiche &amp; Marge : fiches techniques et coûts de revient pour les pros</title>
-<meta name="description" content="Fiches techniques et calculateurs de coût de revient pour restaurants et pâtisseries : tartes, plats de légumes, avec les prix des fruits et légumes du mois.">
+<title>Fiche &amp; Marge : coût de revient de vos plats, avec les prix pro du mois</title>
+<meta name="description" content="Combien vous coûte vraiment chaque portion ? Choisissez un plat : coût matière par portion et par mois, prix de vente conseillé, avec les prix pro des fruits et légumes de décembre 2026.">
 <link rel="canonical" href="https://tech-yumbei.github.io/fiche-et-marge/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="haut"><nav class="page">
   <a class="logo" href="./">Fiche <i>&amp;</i> Marge</a>
-  <span><a href="./#plats">Les plats</a><a href="prix-du-mois.html">Prix du mois</a></span>
+  <span><a href="./#plats">Les plats</a><a href="prix-du-mois.html">Prix du mois</a><a href="frites-fraiches-ou-surgelees.html">Comparateur frites</a></span>
 </nav></header>
 <main class="page">
 
   <section class="hero">
-    <img class="photo" src="photos/tarte-aux-fraises.jpg" alt="Tarte aux fraises" width="1152" height="864" loading="eager">
     <div>
-      <h1>Le juste prix de <i>chaque part.</i></h1>
-      <p>Fiches techniques et calculateurs pour les pâtissiers et restaurateurs qui veulent des plats beaux… et rentables. Prix du marché mis à jour chaque mois.</p>
-      <a class="btn" href="fiche-technique-tarte-aux-pommes.html">Calculer un plat</a>
+      <span class="pastille">Outil gratuit · sans inscription</span>
+      <h1>Combien vous coûte <em>vraiment</em> chaque portion&nbsp;?</h1>
+      <p class="sous">Vous ne connaissez pas votre coût matière ? Nous, on connaît le prix des fruits et légumes. Choisissez un plat, on fait le calcul.</p>
+      <div class="atouts"><span>Prix pro de décembre 2026</span><span>Résultat en euros par mois</span><span>Prix de vente conseillé</span></div>
+    </div>
+    <div class="calc" aria-label="Calculateur">
+      <p class="q">1 · Votre plat</p>
+      <div class="choix" data-cle="plat" role="group"><button type="button" value="0" aria-pressed="true">🍟 Frites fraîches</button><button type="button" value="1" aria-pressed="false">🍟 Frites surgelées</button><button type="button" value="2" aria-pressed="false">🍆 Ratatouille</button><button type="button" value="3" aria-pressed="false">🥔 Gratin dauphinois</button><button type="button" value="4" aria-pressed="false">🍎 Tarte aux pommes</button><button type="button" value="5" aria-pressed="false">🍓 Tarte aux fraises</button></div>
+      <p class="q">2 · Portions vendues par jour</p>
+      <div class="choix" data-cle="jour" role="group"><button type="button" value="30" aria-pressed="false">30</button><button type="button" value="50" aria-pressed="true">50</button><button type="button" value="100" aria-pressed="false">100</button><button type="button" value="200" aria-pressed="false">200</button></div>
+      <div class="res" aria-live="polite">
+        <div class="petit" style="margin:0">Coût matière sur 30 jours</div>
+        <div class="gros" id="a-mois">833 €</div>
+        <div class="petit" style="margin-bottom:0"><span id="a-part">0,56 €</span> par <span id="a-unite">portion</span> · prix de vente conseillé HT <b id="a-vente" style="color:#fff">2,22 €</b></div>
+      </div>
+      <div class="boutons">
+        <a class="btn orange" href="https://tally.so/r/ArdZoz?source=accueil" target="_blank" rel="noopener">Recevoir le prix du jour</a>
+        <a class="btn blanc" id="a-lien" href="fiche-technique-frites-maison.html">Voir la fiche technique</a>
+      </div>
     </div>
   </section>
   <div id="plats"></div>
@@ -35,9 +50,9 @@
     <h2>Plats de légumes</h2>
     <div class="cartes"><a class="carte" href="fiche-technique-ratatouille.html"><img class="photo" src="photos/ratatouille.jpg" alt="Ratatouille" width="1152" height="864" loading="lazy"><b>Ratatouille</b><small>≈ 0,89 € la portion</small></a><a class="carte" href="fiche-technique-frites-maison.html"><img class="photo" src="photos/frites-maison.jpg" alt="Frites maison" width="1152" height="864" loading="lazy"><b>Frites maison</b><small>≈ 0,40 € la portion</small></a><a class="carte" href="fiche-technique-gratin-dauphinois.html"><img class="photo" src="photos/gratin-dauphinois.jpg" alt="Gratin dauphinois" width="1152" height="864" loading="lazy"><b>Gratin dauphinois</b><small>≈ 0,47 € la portion</small></a></div>
   </section>
-  <section class="encart">
-    <div><h2>Frites fraîches ou surgelées ?</h2><p>Le comparatif du coût par portion, pour les snacks, kebabs et brasseries.</p></div>
-    <a class="btn" href="frites-fraiches-ou-surgelees.html">Comparer</a>
+  <section class="encart orange">
+    <div><h2>Vous payez vos frites trop cher ?</h2><p>Entrez votre prix au kilo : on calcule ce que vous pourriez économiser chaque mois.</p></div>
+    <a class="btn orange" href="frites-fraiches-ou-surgelees.html">Comparer mes frites</a>
   </section>
   <section class="encart">
     <div><h2>Les prix du mois</h2><p>Les fourchettes de prix des fruits et légumes de décembre 2026, utilisées dans tous nos calculs.</p></div>
@@ -45,5 +60,24 @@
   </section>
 </main>
 <footer><div class="page">Fiche &amp; Marge : fiches techniques et coûts de revient pour les restaurants et pâtisseries. Prix HT indicatifs de décembre 2026, hors main-d'œuvre et énergie.<br>Partenaire : <a href="https://www.aubiafoods.com/">Aubia</a>, fruits et légumes livrés à Paris et en petite couronne (92, 93, 94). · <a href="mentions-legales.html">Mentions légales</a></div></footer>
+<script>
+const plats = [{"label":"🍟 Frites fraîches","part":0.5555,"vente":2.222,"unite":"portion","lien":"fiche-technique-frites-maison.html"},{"label":"🍟 Frites surgelées","part":0.6941,"vente":2.7763,"unite":"portion","lien":"fiche-technique-frites-maison.html"},{"label":"🍆 Ratatouille","part":0.8863,"vente":3.1022,"unite":"portion","lien":"fiche-technique-ratatouille.html"},{"label":"🥔 Gratin dauphinois","part":0.4662,"vente":1.6317,"unite":"portion","lien":"fiche-technique-gratin-dauphinois.html"},{"label":"🍎 Tarte aux pommes","part":0.4866,"vente":1.9464,"unite":"part","lien":"fiche-technique-tarte-aux-pommes.html"},{"label":"🍓 Tarte aux fraises","part":1.2006,"vente":4.8025,"unite":"part","lien":"fiche-technique-tarte-aux-fraises.html"}];
+const etat = { plat: 0, jour: 50 };
+const eur = (n, d = 2) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d });
+function afficher() {
+  const p = plats[etat.plat];
+  document.getElementById('a-mois').textContent = eur(p.part * etat.jour * 30, 0);
+  document.getElementById('a-part').textContent = eur(p.part);
+  document.getElementById('a-unite').textContent = p.unite;
+  document.getElementById('a-vente').textContent = eur(p.vente);
+  document.getElementById('a-lien').href = p.lien;
+}
+document.querySelectorAll('.calc .choix').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  etat[g.dataset.cle] = +b.value; afficher();
+}));
+afficher();
+</script>
 </body>
 </html>
