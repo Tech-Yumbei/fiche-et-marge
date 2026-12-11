@@ -76,3 +76,4 @@ footer{color:var(--gris);font-size:13px;text-align:center;padding:0 18px 30px;li
   .collant a{margin-left:auto;background:#1fae53;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
   body.calc{padding-bottom:70px}
 }
+.pro.hors{color:var(--gris)}

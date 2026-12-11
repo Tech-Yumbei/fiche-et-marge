@@ -40,6 +40,10 @@ function calc() {
       pr.innerHTML = cher ? 'Vous pourriez le payer <b>' + eur(P[n]) + '/kg</b> au lieu de ' + eur(p) + ' (−' + Math.round((1 - P[n] / p) * 100) + ' %)'
         : '✓ Bon prix';
       if (cher) { eco += g / 1000 * (p - P[n]); achats.push(n + ' (je paie ' + eur(p) + '/kg)'); }
+    } else if (n && g && p && !P[n]) {
+      // Viande, fromage, pain… : compté dans le coût, mais pas de prix pro à comparer (on ne livre que fruits et légumes)
+      pr.className = 'pro hors';
+      pr.textContent = 'Compté dans le coût · pas de comparaison (hors fruits et légumes)';
     }
   });
   const autres = num($('autres').value), vente = num($('vente').value), ht = vente / 1.1;
@@ -56,9 +60,9 @@ function calc() {
   $('pt').style.left = Math.min(ratio, 60) / 60 * 100 + '%';
   $('ratio-avis').textContent = !ht ? 'Bon repère : entre 20 et 35 %' : ratio < 20 ? 'Très bas : vérifiez vos quantités' : ratio <= 35 ? 'Dans la zone saine (20 à 35 %)' : 'Trop élevé : la matière mange votre marge';
   $('eco').hidden = eco < 0.01;
-  $('eco-mois').textContent = '−' + mois + ' € par mois';
-  $('eco-detail').textContent = eur(eco) + ' de trop par assiette, pour ' + jours + ' assiette' + (jours > 1 ? 's' : '') + ' par jour, au prix pro moyen du mois';
-  $('c-eco').innerHTML = eco >= 0.01 ? '<b>−' + mois + ' € / mois</b> possible' : 'Comparez vos prix';
+  $('eco-mois').textContent = mois + ' € de trop par mois';
+  $('eco-detail').textContent = 'Soit ' + eur(eco) + ' de trop par assiette, pour ' + jours + ' assiette' + (jours > 1 ? 's' : '') + ' par jour (comparé au prix pro moyen du mois).';
+  $('c-eco').innerHTML = eco >= 0.01 ? '<b>' + mois + ' € de trop</b> par mois' : 'Comparez vos prix';
   const msg = "Bonjour, j'ai fait mon calcul sur Fiche & Marge. Je voudrais votre prix du jour pour : "
     + (achats.join(', ') || 'mes fruits et légumes') + '. Livraison à (code postal) : ';
   $('wa').href = $('c-wa').href = WA + encodeURIComponent(msg);
