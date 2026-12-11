@@ -101,9 +101,10 @@ label.q { display: block; }
   .onglets { display: flex; gap: 4px; background: var(--sable); border-radius: 12px; padding: 4px; margin-bottom: 16px; }
 .onglets button { flex: 1; border: 0; background: none; padding: 10px; border-radius: 9px; font: 600 15px Inter, sans-serif; color: var(--gris); cursor: pointer; }
 .onglets button[aria-selected="true"] { background: #fff; color: var(--encre); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-.ligne { display: grid; grid-template-columns: 1fr 86px 70px 28px; gap: 6px; align-items: center; margin-bottom: 6px; }
+.ligne { display: grid; grid-template-columns: 1fr 64px 74px 58px 24px; gap: 6px; align-items: center; margin-bottom: 6px; }
 .ligne select, .ligne input, .champ-eur input { font: 500 15px Inter, sans-serif; padding: 9px 8px; border: 1px solid var(--ligne); border-radius: 9px; background: #fff; width: 100%; }
 .ligne .cout { text-align: right; font-size: 14px; color: var(--gris); white-space: nowrap; }
+.ligne.entetes span { font-size: 11px; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
 .ligne .x { border: 0; background: none; color: var(--gris); font-size: 18px; cursor: pointer; }
 .ajouter { border: 1px dashed var(--ligne); background: none; width: 100%; padding: 9px; border-radius: 9px; font: 500 14px Inter, sans-serif; color: var(--orange); cursor: pointer; }
 .champs-eur { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
@@ -117,7 +118,7 @@ label.q { display: block; }
 .ratio .cible { position: absolute; left: 20%; width: 15%; top: 0; bottom: 0; background: rgba(47,125,79,.6); }
 .ratio .curseur-ratio { position: absolute; top: -4px; width: 4px; height: 18px; background: #fff; border-radius: 2px; transition: left .3s; }
 .legumes { background: #fff3ea; border: 1px solid #f6cfb6; border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 14px; }
-@media (max-width: 800px) { .chiffres { grid-template-columns: 1fr 1fr; } .ligne { grid-template-columns: 1fr 70px 62px 24px; } }
+@media (max-width: 800px) { .chiffres { grid-template-columns: 1fr 1fr; } .ligne { grid-template-columns: 1fr 1fr 1fr 24px; } .ligne select { grid-column: 1 / -1; } .ligne .cout { text-align: left; } .ligne.entetes { display: none; } }
 
 /* Comparateur frites */
 .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

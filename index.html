@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://tech-yumbei.github.io/fiche-et-marge/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=mxhsxu4e">
+<link rel="stylesheet" href="style.css?v=mxj5kb90">
 </head>
 <body>
 <header class="haut"><nav class="page">
@@ -47,7 +47,8 @@
           <button type="button" aria-pressed="false" value="pizza">🍕 Pizza légumes</button>
           <button type="button" aria-pressed="false" value="vide">➕ De zéro</button>
         </div>
-        <p class="q">1 · Fruits et légumes (prix pro déjà remplis)</p>
+        <p class="q">1 · Fruits et légumes : remplacez nos prix par les vôtres</p>
+        <div class="ligne entetes" aria-hidden="true"><span>Ingrédient</span><span>g / portion</span><span>€ HT / kg</span><span>Coût</span><span></span></div>
         <div id="lignes"></div>
         <button type="button" class="ajouter" id="ajouter">+ Ajouter un ingrédient</button>
         <div class="champs-eur">
@@ -68,6 +69,7 @@
           <div class="petit" style="margin:0" id="m-avis"></div>
         </div>
         <div class="legumes" id="m-legumes"></div>
+        <button type="button" class="btn" id="m-email" style="width:100%;margin-top:12px">📩 Recevoir le détail par e-mail</button>
       </div>
       <div class="boutons">
         <a class="btn orange" href="https://tally.so/r/ArdZoz?source=accueil" target="_blank" rel="noopener" data-tally-open="ArdZoz" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-source="accueil">Recevoir le prix du jour</a>
@@ -128,15 +130,17 @@ document.querySelectorAll('[data-onglet]').forEach(b => b.addEventListener('clic
   $('mien').hidden = b.dataset.onglet !== 'mien';
   $('a-lien').hidden = b.dataset.onglet === 'mien';
 }));
-// Mon plat : prix d'achat par gramme servi = prix moyen ramené au brut (rendement)
-const prixG = id => (PRIX[id].min + PRIX[id].max) / 2 / PRIX[id].rendement / 1000;
+// Mon plat : coût = grammes servis / rendement × prix d'achat au kilo (le sien, ou notre prix moyen du mois)
+const moyen = id => (PRIX[id].min + PRIX[id].max) / 2;
 const options = Object.keys(PRIX).map(id => '<option value="' + id + '">' + PRIX[id].nom + '</option>').join('');
 function nouvelleLigne(id, g) {
   const d = document.createElement('div'); d.className = 'ligne';
-  d.innerHTML = '<select aria-label="Ingrédient">' + options + '</select><input type="number" min="0" step="5" value="' + g + '" aria-label="Grammes par portion" inputmode="numeric"><span class="cout"></span><button type="button" class="x" aria-label="Retirer">×</button>';
+  d.innerHTML = '<select aria-label="Ingrédient">' + options + '</select><input class="g" type="number" min="0" step="5" value="' + g + '" aria-label="Grammes par portion" inputmode="numeric"><input class="pkg" type="number" min="0" step="0.05" aria-label="Votre prix HT au kilo" inputmode="decimal"><span class="cout"></span><button type="button" class="x" aria-label="Retirer">×</button>';
   d.querySelector('select').value = id;
+  d.querySelector('.pkg').value = moyen(id).toFixed(2);
   $('lignes').append(d);
 }
+let detail = [], resume = {}, plat = 'Kebab-frites';
 function charger(nom) {
   const ex = EXEMPLES[nom];
   $('lignes').innerHTML = ''; ex.lignes.forEach(l => nouvelleLigne(l[0], l[1]));
@@ -144,10 +148,12 @@ function charger(nom) {
   afficherMien();
 }
 function afficherMien() {
-  let fl = 0;
+  let fl = 0, ecart = 0; detail = [];
   $('lignes').querySelectorAll('.ligne').forEach(l => {
-    const c = (+l.querySelector('input').value || 0) * prixG(l.querySelector('select').value);
-    l.querySelector('.cout').textContent = eur(c); fl += c;
+    const id = l.querySelector('select').value, g = +l.querySelector('.g').value || 0, pkg = +l.querySelector('.pkg').value || 0;
+    const kg = g / 1000 / PRIX[id].rendement, c = kg * pkg;
+    l.querySelector('.cout').textContent = eur(c); fl += c; ecart += kg * (pkg - moyen(id));
+    detail.push(PRIX[id].nom + ' : ' + g + ' g à ' + eur(pkg) + '/kg = ' + eur(c));
   });
   const cout = fl + (+$('autres').value || 0), venteHT = (+$('vente').value || 0) / 1.1, jour = +$('mien-jour').value;
   const ratio = venteHT ? cout / venteHT : 0;
@@ -158,18 +164,27 @@ function afficherMien() {
   $('m-curseur').style.left = Math.min(98, ratio * 100) + '%';
   $('m-avis').textContent = ratio > 0.35 ? 'Ratio au-dessus de 35 % : votre prix de vente est un peu juste pour ce plat.'
     : ratio >= 0.20 ? 'Dans la norme de la restauration (20 à 35 %).' : 'Ratio bas : bonne marge, vérifiez que vos portions sont généreuses.';
-  $('m-legumes').innerHTML = '<b>Vos fruits et légumes : ' + eur(fl) + ' par portion, soit ' + eur(fl * jour * 30, 0) + ' par mois.</b><br>Pour savoir si vous les payez au bon prix, demandez le prix du jour.';
+  $('m-legumes').innerHTML = '<b>Vos fruits et légumes : ' + eur(fl) + ' par portion, soit ' + eur(fl * jour * 30, 0) + ' par mois.</b><br>'
+    + (ecart * jour * 30 >= 1 ? 'Au prix moyen pro du mois, vous économiseriez <b>' + eur(ecart * jour * 30, 0) + ' par mois</b>. Demandez le prix du jour.' : 'Pour savoir si vous les payez au bon prix, demandez le prix du jour.');
+  resume = { plat: plat, detail: detail.join('\n'), autres: eur(+$('autres').value || 0), vente: eur(+$('vente').value || 0) + ' TTC', cout: eur(cout), marge: eur(venteHT - cout) + ' HT', ratio: Math.round(ratio * 100) + ' %', portions: String(jour), mois: eur(cout * jour * 30, 0), economie: ecart * jour * 30 >= 1 ? eur(ecart * jour * 30, 0) : '' };
 }
 $('exemples').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   $('exemples').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  plat = b.value === 'vide' ? 'Mon plat' : b.textContent.replace(/^\S+\s/, '');
   charger(b.value);
 });
 $('lignes').addEventListener('click', e => { if (e.target.closest('.x')) { e.target.closest('.ligne').remove(); afficherMien(); } });
 $('ajouter').addEventListener('click', () => { nouvelleLigne('oignon', 30); afficherMien(); });
 $('mien').addEventListener('input', e => {
   if (e.target.id === 'mien-jour') $('mien-jour-val').textContent = e.target.value;
+  if (e.target.tagName === 'SELECT') e.target.parentNode.querySelector('.pkg').value = moyen(e.target.value).toFixed(2);
   afficherMien();
+});
+// Détail par e-mail : formulaire Tally en fenêtre, le calcul passe en champs cachés (onglet en secours sans JS Tally)
+$('m-email').addEventListener('click', () => {
+  if (window.Tally) Tally.openPopup('2j4eBj', { layout: 'modal', width: 520, overlay: true, hiddenFields: resume });
+  else window.open('https://tally.so/r/2j4eBj?' + new URLSearchParams(resume), '_blank', 'noopener');
 });
 charger('kebab');
 
