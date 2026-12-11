@@ -3,192 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiche &amp; Marge : coût de revient de vos plats, avec les prix pro du mois</title>
-<meta name="description" content="Calculez le coût matière, la marge et le ratio matière de vos plats (kebab, pizza, frites, tartes…) avec les prix pro des fruits et légumes déjà remplis. Coût par portion et par mois, avec les prix pro des fruits et légumes de décembre 2026.">
+<title>Calculer le coût de revient de son assiette : gratuit, pour restaurants</title>
+<meta name="description" content="Tapez vos ingrédients et vos prix d'achat : coût de revient de l'assiette, marge, ratio matière, et ce que vous paieriez au prix pro des fruits et légumes.">
 <link rel="canonical" href="https://tech-yumbei.github.io/fiche-et-marge/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=mxj5kb90">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=mxj6ahm1">
 </head>
-<body>
-<header class="haut"><nav class="page">
-  <a class="logo" href="./">Fiche <i>&amp;</i> Marge</a>
-  <span><a href="./#plats">Les plats</a><a href="prix-du-mois.html">Prix du mois</a><a href="frites-fraiches-ou-surgelees.html">Comparateur frites</a></span>
-</nav></header>
-<main class="page">
+<body class="calc">
+<main class="wrap">
+<a class="logo" href="./">Fiche <i>&amp;</i> Marge</a>
 
-  <section class="hero">
-    <div>
-      <span class="pastille">Outil gratuit · sans inscription</span>
-      <h1>Combien vous coûte <em>vraiment</em> chaque portion&nbsp;?</h1>
-      <p class="sous">Vous ne connaissez pas votre coût matière ? Nous, on connaît le prix des fruits et légumes. Choisissez un plat tout prêt, ou composez le vôtre.</p>
-      <div class="atouts"><span>Prix pro de décembre 2026</span><span>Marge et ratio matière</span><span>Résultat en euros par mois</span></div>
-    </div>
-    <div class="calc" aria-label="Calculateur">
-      <div class="onglets" role="tablist">
-        <button type="button" role="tab" aria-selected="true" aria-controls="pret" data-onglet="pret">⚡ Plats tout prêts</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="mien" data-onglet="mien">✏️ Mon plat</button>
-      </div>
-      <div id="pret" role="tabpanel">
-      <p class="q">1 · Votre plat</p>
-      <div class="choix" data-cle="plat" role="group"><button type="button" value="0" aria-pressed="true">🍟 Frites fraîches</button><button type="button" value="1" aria-pressed="false">🍟 Frites surgelées</button><button type="button" value="2" aria-pressed="false">🍆 Ratatouille</button><button type="button" value="3" aria-pressed="false">🥔 Gratin dauphinois</button><button type="button" value="4" aria-pressed="false">🍎 Tarte aux pommes</button><button type="button" value="5" aria-pressed="false">🍓 Tarte aux fraises</button></div>
-      <label class="q" for="a-jour">2 · Portions vendues par jour : <b class="valeur" id="a-jour-val">50</b></label>
-      <input class="curseur" type="range" id="a-jour" min="10" max="300" step="10" value="50">
-      <div class="res" aria-live="polite">
-        <div class="petit" style="margin:0">Coût matière sur 30 jours</div>
-        <div class="gros" id="a-mois">833 €</div>
-        <div class="petit" style="margin-bottom:0"><span id="a-part">0,56 €</span> par <span id="a-unite">portion</span> · prix de vente conseillé HT <b id="a-vente" style="color:#fff">2,22 €</b></div>
-      </div>
-      </div>
-      <div id="mien" role="tabpanel" hidden>
-        <p class="q">Partir d'un exemple</p>
-        <div class="choix" id="exemples">
-          <button type="button" aria-pressed="true" value="kebab">🥙 Kebab-frites</button>
-          <button type="button" aria-pressed="false" value="pizza">🍕 Pizza légumes</button>
-          <button type="button" aria-pressed="false" value="vide">➕ De zéro</button>
-        </div>
-        <p class="q">1 · Fruits et légumes : remplacez nos prix par les vôtres</p>
-        <div class="ligne entetes" aria-hidden="true"><span>Ingrédient</span><span>g / portion</span><span>€ HT / kg</span><span>Coût</span><span></span></div>
-        <div id="lignes"></div>
-        <button type="button" class="ajouter" id="ajouter">+ Ajouter un ingrédient</button>
-        <div class="champs-eur">
-          <label class="champ-eur"><span>2 · Le reste (€)</span><input type="number" id="autres" min="0" step="0.05" inputmode="decimal"><small>viande, pain, fromage, sauce…</small></label>
-          <label class="champ-eur"><span>3 · Prix de vente TTC (€)</span><input type="number" id="vente" min="0" step="0.5" inputmode="decimal"><small>TVA 10 % (sur place ou à emporter)</small></label>
-        </div>
-        <label class="q" for="mien-jour">4 · Portions vendues par jour : <b class="valeur" id="mien-jour-val">50</b></label>
-        <input class="curseur" type="range" id="mien-jour" min="10" max="300" step="10" value="50">
-        <div class="res" aria-live="polite">
-          <div class="petit" style="margin:0">Coût matière par portion</div>
-          <div class="gros" id="m-cout"></div>
-          <div class="chiffres">
-            <div><b id="m-marge"></b><span>marge brute HT</span></div>
-            <div><b id="m-ratio"></b><span>ratio matière</span></div>
-            <div><b id="m-mois"></b><span>matière sur 30 j</span></div>
-          </div>
-          <div class="ratio"><i class="cible" title="objectif 20 à 35 %"></i><i class="curseur-ratio" id="m-curseur"></i></div>
-          <div class="petit" style="margin:0" id="m-avis"></div>
-        </div>
-        <div class="legumes" id="m-legumes"></div>
-        <button type="button" class="btn" id="m-email" style="width:100%;margin-top:12px">📩 Recevoir le détail par e-mail</button>
-      </div>
-      <div class="boutons">
-        <a class="btn orange" href="https://tally.so/r/ArdZoz?source=accueil" target="_blank" rel="noopener" data-tally-open="ArdZoz" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-source="accueil">Recevoir le prix du jour</a>
-        <a class="btn blanc" id="a-lien" href="fiche-technique-frites-maison.html">Voir la fiche technique</a>
-      </div>
-    </div>
-  </section>
-  <div id="plats"></div>
-  
-  <section>
-    <h2>Tartes et desserts</h2>
-    <div class="cartes"><a class="carte" href="fiche-technique-tarte-aux-pommes.html"><img class="photo" src="photos/tarte-aux-pommes.jpg" alt="Tarte aux pommes" width="1152" height="864" loading="lazy"><b>Tarte aux pommes</b><small>≈ 0,49 € la part</small></a><a class="carte" href="fiche-technique-tarte-au-citron-meringuee.html"><img class="photo" src="photos/tarte-au-citron-meringuee.jpg" alt="Tarte au citron meringuée" width="1152" height="864" loading="lazy"><b>Tarte au citron meringuée</b><small>≈ 0,59 € la part</small></a><a class="carte" href="fiche-technique-tarte-aux-fraises.html"><img class="photo" src="photos/tarte-aux-fraises.jpg" alt="Tarte aux fraises" width="1152" height="864" loading="lazy"><b>Tarte aux fraises</b><small>≈ 1,20 € la part</small></a><a class="carte" href="fiche-technique-tarte-tatin.html"><img class="photo" src="photos/tarte-tatin.jpg" alt="Tarte Tatin" width="1152" height="864" loading="lazy"><b>Tarte Tatin</b><small>≈ 0,64 € la part</small></a></div>
-  </section>
-  <section>
-    <h2>Plats de légumes</h2>
-    <div class="cartes"><a class="carte" href="fiche-technique-ratatouille.html"><img class="photo" src="photos/ratatouille.jpg" alt="Ratatouille" width="1152" height="864" loading="lazy"><b>Ratatouille</b><small>≈ 0,89 € la portion</small></a><a class="carte" href="fiche-technique-frites-maison.html"><img class="photo" src="photos/frites-maison.jpg" alt="Frites maison" width="1152" height="864" loading="lazy"><b>Frites maison</b><small>≈ 0,40 € la portion</small></a><a class="carte" href="fiche-technique-gratin-dauphinois.html"><img class="photo" src="photos/gratin-dauphinois.jpg" alt="Gratin dauphinois" width="1152" height="864" loading="lazy"><b>Gratin dauphinois</b><small>≈ 0,47 € la portion</small></a></div>
-  </section>
-  <section class="encart orange">
-    <div><h2>Vous payez vos frites trop cher ?</h2><p>Entrez votre prix au kilo : on calcule ce que vous pourriez économiser chaque mois.</p></div>
-    <a class="btn orange" href="frites-fraiches-ou-surgelees.html">Comparer mes frites</a>
-  </section>
-  <section class="encart">
-    <div><h2>Les prix du mois</h2><p>Les fourchettes de prix des fruits et légumes de décembre 2026, utilisées dans tous nos calculs.</p></div>
-    <a class="btn" href="prix-du-mois.html">Voir les prix</a>
-  </section>
+<h1>Combien vous coûte <em>votre assiette</em> ?</h1>
+<p class="sous">Kebab, pizzeria, burger, snack : tapez vos ingrédients et vos prix. On calcule le coût, la marge… et ce que vous paieriez au prix pro du mois.</p>
+
+<div class="carte">
+  <span class="etape">Partir d'un exemple</span>
+  <div class="choix"><button type="button" data-ex="kebab" class="on">🥙 Kebab</button><button type="button" data-ex="pizza">🍕 Pizza</button><button type="button" data-ex="burger">🍔 Burger</button><button type="button" data-ex="vide">+ De zéro</button></div>
+  <span class="etape">1 · Vos ingrédients</span>
+  <datalist id="prods"></datalist>
+  <div id="lignes"></div>
+  <button class="ajout" id="plus" type="button">+ Ajouter un ingrédient</button>
+  <div class="deux">
+    <label><span class="etape">2 · Le reste (viande, pain…)</span><span class="u"><input id="autres" value="1.60" inputmode="decimal"><span>€</span></span></label>
+    <label><span class="etape">3 · Prix de vente TTC</span><span class="u"><input id="vente" value="9" inputmode="decimal"><span>€</span></span></label>
+  </div>
+  <span class="etape" style="margin-top:18px">4 · Assiettes vendues par jour</span>
+  <div class="choix" id="jour"><button type="button" data-jour="15">15</button><button type="button" data-jour="30" class="on">30</button><button type="button" data-jour="50">50</button><button type="button" data-jour="70">70 et +</button></div>
+</div>
+
+<div class="res" aria-live="polite">
+  <small>Coût de votre assiette</small>
+  <div class="gros" id="cout">–</div>
+  <div class="chiffres">
+    <div><small>Marge HT</small><b id="marge">–</b></div>
+    <div><small>Ratio matière</small><b id="ratio">–</b></div>
+    <div><small>Repère</small><b>20–35 %</b></div>
+  </div>
+  <div class="eco" id="eco" hidden></div>
+  <div class="btns">
+    <a class="btn wa" id="wa" href="https://wa.me/33770808038" target="_blank" rel="noopener">💬 Recevoir une offre sur ces produits</a>
+    <button class="btn mail" id="mail" type="button">📩 Recevoir mon calcul par e-mail</button>
+  </div>
+</div>
+<div class="cadeau">🎁 <b>2 kg de frites fraîches offerts pour goûter</b>, sans engagement. Écrivez <a href="https://wa.me/33770808038?text=FRITES" target="_blank" rel="noopener"><b>FRITES</b> sur WhatsApp</a> au 07 70 80 80 38 (jusqu'au 21 décembre).</div>
+<div class="collant"><span id="c-eco">Comparez vos prix</span><a id="c-wa" href="https://wa.me/33770808038" target="_blank" rel="noopener">WhatsApp</a></div>
 </main>
-<footer><div class="page">Fiche &amp; Marge : fiches techniques et coûts de revient pour les restaurants et pâtisseries. Prix HT indicatifs de décembre 2026, hors main-d'œuvre et énergie.<br>Partenaire : <a href="https://www.aubiafoods.com/">Aubia</a>, fruits et légumes livrés à Paris et en petite couronne (92, 93, 94). · <a href="mentions-legales.html">Mentions légales</a></div></footer>
+<footer>Prix pro HT indicatifs de décembre 2026 (moyenne du mois), fruits et légumes livrés à Paris et en petite couronne (92, 93, 94) par <a href="https://www.aubiafoods.com/">Aubia</a>. · <a href="mentions-legales.html">Mentions légales</a></footer>
+<script type="application/json" id="donnees">{"prix":{"Pomme (Golden)":1.75,"Citron jaune":1.15,"Fraise":9.5,"Framboise":17.65,"Myrtille":16.7,"Aubergine":2,"Courgette":1.85,"Poivron rouge":2.95,"Tomate ronde":1.65,"Oignon jaune":0.75,"Ail":3.75,"Pomme de terre Agria (sac 25 kg)":0.7,"Frites fraîches déjà taillées":1.35,"Salade iceberg (pièce ≈ 500 g)":1.65,"Chou rouge":1.45,"Oignon rouge":0.95,"Piment vert":2.35,"Champignon de Paris blanc":3.25,"Concombre (pièce ≈ 350 g)":3.45,"Carotte lavée":0.7,"Poivron vert":4,"Persil plat (botte ≈ 100 g)":4.6,"Coriandre (botte ≈ 100 g)":5.6,"Frites surgelées (sac 2,5 kg, estimation)":2,"Farine T55":1,"Sucre semoule":1.2,"Sucre glace":1.8,"Poudre d'amande":11,"Maïzena":4,"Nappage neutre":7,"Huile d'olive":9,"Huile de friture":2.2,"Beurre doux":9.5,"Crème liquide 35 %":4.3,"Lait entier":1.05},"exemples":{"kebab":{"nom":"🥙 Kebab","lignes":[["Frites fraîches déjà taillées",150,"1.80"],["Salade iceberg (pièce ≈ 500 g)",30,"2.20"],["Tomate ronde",40,"2.50"],["Oignon rouge",20,"1.20"],["Chou rouge",20,"1.90"]],"autres":"1.60","vente":"9"},"pizza":{"nom":"🍕 Pizza","lignes":[["Tomate ronde",80,"2.50"],["Champignon de Paris blanc",40,"4.20"],["Poivron rouge",30,"3.80"],["Oignon rouge",30,"1.20"]],"autres":"1.30","vente":"11"},"burger":{"nom":"🍔 Burger","lignes":[["Frites fraîches déjà taillées",150,"1.80"],["Salade iceberg (pièce ≈ 500 g)",20,"2.20"],["Tomate ronde",30,"2.50"],["Oignon rouge",15,"1.20"]],"autres":"2.20","vente":"11"},"vide":{"nom":"+ De zéro","lignes":[["","",""]],"autres":"0","vente":"10"}},"whatsapp":"33770808038","tally":"2j4eBj"}</script>
 <script async src="https://tally.so/widgets/embed.js"></script>
-<script>
-const plats = [{"label":"🍟 Frites fraîches","part":0.5555,"vente":2.222,"unite":"portion","lien":"fiche-technique-frites-maison.html"},{"label":"🍟 Frites surgelées","part":0.6941,"vente":2.7763,"unite":"portion","lien":"fiche-technique-frites-maison.html"},{"label":"🍆 Ratatouille","part":0.8863,"vente":3.1022,"unite":"portion","lien":"fiche-technique-ratatouille.html"},{"label":"🥔 Gratin dauphinois","part":0.4662,"vente":1.6317,"unite":"portion","lien":"fiche-technique-gratin-dauphinois.html"},{"label":"🍎 Tarte aux pommes","part":0.4866,"vente":1.9464,"unite":"part","lien":"fiche-technique-tarte-aux-pommes.html"},{"label":"🍓 Tarte aux fraises","part":1.2006,"vente":4.8025,"unite":"part","lien":"fiche-technique-tarte-aux-fraises.html"}];
-const PRIX = {"pomme":{"nom":"Pomme (Golden)","min":1.5,"max":2,"rendement":0.8},"citron":{"nom":"Citron jaune","min":1,"max":1.3,"rendement":1},"fraise":{"nom":"Fraise","min":8.1,"max":10.9,"rendement":0.9},"framboise":{"nom":"Framboise","min":15,"max":20.3,"rendement":1},"myrtille":{"nom":"Myrtille","min":14.2,"max":19.2,"rendement":1},"aubergine":{"nom":"Aubergine","min":1.7,"max":2.3,"rendement":0.9},"courgette":{"nom":"Courgette","min":1.6,"max":2.1,"rendement":0.95},"poivron":{"nom":"Poivron rouge","min":2.5,"max":3.4,"rendement":0.8},"tomate":{"nom":"Tomate ronde","min":1.4,"max":1.9,"rendement":0.9},"oignon":{"nom":"Oignon jaune","min":0.6,"max":0.9,"rendement":0.85},"ail":{"nom":"Ail","min":3.2,"max":4.3,"rendement":0.8},"pdt":{"nom":"Pomme de terre Agria (sac 25 kg)","min":0.6,"max":0.8,"rendement":0.8},"frites":{"nom":"Frites fraîches déjà taillées","min":1.1,"max":1.6,"rendement":1},"salade":{"nom":"Salade iceberg (pièce ≈ 500 g)","min":1.4,"max":1.9,"rendement":0.8},"chou_rouge":{"nom":"Chou rouge","min":1.2,"max":1.7,"rendement":0.85},"oignon_rouge":{"nom":"Oignon rouge","min":0.8,"max":1.1,"rendement":0.85},"piment":{"nom":"Piment vert","min":2,"max":2.7,"rendement":0.9},"champignon":{"nom":"Champignon de Paris blanc","min":2.8,"max":3.7,"rendement":0.95},"concombre":{"nom":"Concombre (pièce ≈ 350 g)","min":2.9,"max":4,"rendement":0.9},"carotte":{"nom":"Carotte lavée","min":0.6,"max":0.8,"rendement":0.85},"poivron_vert":{"nom":"Poivron vert","min":3.4,"max":4.6,"rendement":0.8},"persil":{"nom":"Persil plat (botte ≈ 100 g)","min":3.9,"max":5.3,"rendement":0.7},"coriandre":{"nom":"Coriandre (botte ≈ 100 g)","min":4.8,"max":6.4,"rendement":0.7},"surgelees":{"nom":"Frites surgelées (sac 2,5 kg, estimation)","min":1.6,"max":2.4,"rendement":1.13},"farine":{"nom":"Farine T55","min":0.9,"max":1.1,"rendement":1},"sucre":{"nom":"Sucre semoule","min":1.1,"max":1.3,"rendement":1},"sucre_glace":{"nom":"Sucre glace","min":1.6,"max":2,"rendement":1},"amande":{"nom":"Poudre d'amande","min":10,"max":12,"rendement":1},"maizena":{"nom":"Maïzena","min":3.5,"max":4.5,"rendement":1},"nappage":{"nom":"Nappage neutre","min":6,"max":8,"rendement":1},"huile_olive":{"nom":"Huile d'olive","min":8,"max":10,"rendement":1},"huile_friture":{"nom":"Huile de friture","min":1.9,"max":2.5,"rendement":1},"beurre":{"nom":"Beurre doux","min":8.5,"max":10.5,"rendement":1},"creme":{"nom":"Crème liquide 35 %","min":3.8,"max":4.8,"rendement":1},"lait":{"nom":"Lait entier","min":0.95,"max":1.15,"rendement":1}};
-const EXEMPLES = {"kebab":{"lignes":[["frites",150],["salade",30],["tomate",40],["oignon_rouge",20],["chou_rouge",20]],"autres":1.6,"vente":9},"pizza":{"lignes":[["tomate",80],["champignon",40],["poivron",30],["poivron_vert",20],["oignon_rouge",30],["huile_olive",10]],"autres":1.3,"vente":11},"vide":{"lignes":[["tomate",50]],"autres":0,"vente":10}};
-const etat = { plat: 0, jour: 50 };
-const eur = (n, d = 2) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d });
-function afficher() {
-  const p = plats[etat.plat];
-  document.getElementById('a-mois').textContent = eur(p.part * etat.jour * 30, 0);
-  document.getElementById('a-part').textContent = eur(p.part);
-  document.getElementById('a-unite').textContent = p.unite;
-  document.getElementById('a-vente').textContent = eur(p.vente);
-  document.getElementById('a-lien').href = p.lien;
-}
-document.querySelectorAll('#pret .choix').forEach(g => g.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  etat[g.dataset.cle] = +b.value; afficher();
-}));
-document.getElementById('a-jour').addEventListener('input', e => {
-  etat.jour = +e.target.value;
-  document.getElementById('a-jour-val').textContent = etat.jour;
-  afficher();
-});
-// Onglets
-const $ = id => document.getElementById(id);
-document.querySelectorAll('[data-onglet]').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('[data-onglet]').forEach(x => x.setAttribute('aria-selected', x === b));
-  $('pret').hidden = b.dataset.onglet !== 'pret';
-  $('mien').hidden = b.dataset.onglet !== 'mien';
-  $('a-lien').hidden = b.dataset.onglet === 'mien';
-}));
-// Mon plat : coût = grammes servis / rendement × prix d'achat au kilo (le sien, ou notre prix moyen du mois)
-const moyen = id => (PRIX[id].min + PRIX[id].max) / 2;
-const options = Object.keys(PRIX).map(id => '<option value="' + id + '">' + PRIX[id].nom + '</option>').join('');
-function nouvelleLigne(id, g) {
-  const d = document.createElement('div'); d.className = 'ligne';
-  d.innerHTML = '<select aria-label="Ingrédient">' + options + '</select><input class="g" type="number" min="0" step="5" value="' + g + '" aria-label="Grammes par portion" inputmode="numeric"><input class="pkg" type="number" min="0" step="0.05" aria-label="Votre prix HT au kilo" inputmode="decimal"><span class="cout"></span><button type="button" class="x" aria-label="Retirer">×</button>';
-  d.querySelector('select').value = id;
-  d.querySelector('.pkg').value = moyen(id).toFixed(2);
-  $('lignes').append(d);
-}
-let detail = [], resume = {}, plat = 'Kebab-frites';
-function charger(nom) {
-  const ex = EXEMPLES[nom];
-  $('lignes').innerHTML = ''; ex.lignes.forEach(l => nouvelleLigne(l[0], l[1]));
-  $('autres').value = ex.autres.toFixed(2); $('vente').value = ex.vente.toFixed(2);
-  afficherMien();
-}
-function afficherMien() {
-  let fl = 0, ecart = 0; detail = [];
-  $('lignes').querySelectorAll('.ligne').forEach(l => {
-    const id = l.querySelector('select').value, g = +l.querySelector('.g').value || 0, pkg = +l.querySelector('.pkg').value || 0;
-    const kg = g / 1000 / PRIX[id].rendement, c = kg * pkg;
-    l.querySelector('.cout').textContent = eur(c); fl += c; ecart += kg * (pkg - moyen(id));
-    detail.push(PRIX[id].nom + ' : ' + g + ' g à ' + eur(pkg) + '/kg = ' + eur(c));
-  });
-  const cout = fl + (+$('autres').value || 0), venteHT = (+$('vente').value || 0) / 1.1, jour = +$('mien-jour').value;
-  const ratio = venteHT ? cout / venteHT : 0;
-  $('m-cout').textContent = eur(cout);
-  $('m-marge').textContent = eur(venteHT - cout);
-  $('m-ratio').textContent = Math.round(ratio * 100) + ' %';
-  $('m-mois').textContent = eur(cout * jour * 30, 0);
-  $('m-curseur').style.left = Math.min(98, ratio * 100) + '%';
-  $('m-avis').textContent = ratio > 0.35 ? 'Ratio au-dessus de 35 % : votre prix de vente est un peu juste pour ce plat.'
-    : ratio >= 0.20 ? 'Dans la norme de la restauration (20 à 35 %).' : 'Ratio bas : bonne marge, vérifiez que vos portions sont généreuses.';
-  $('m-legumes').innerHTML = '<b>Vos fruits et légumes : ' + eur(fl) + ' par portion, soit ' + eur(fl * jour * 30, 0) + ' par mois.</b><br>'
-    + (ecart * jour * 30 >= 1 ? 'Au prix moyen pro du mois, vous économiseriez <b>' + eur(ecart * jour * 30, 0) + ' par mois</b>. Demandez le prix du jour.' : 'Pour savoir si vous les payez au bon prix, demandez le prix du jour.');
-  resume = { plat: plat, detail: detail.join('\n'), autres: eur(+$('autres').value || 0), vente: eur(+$('vente').value || 0) + ' TTC', cout: eur(cout), marge: eur(venteHT - cout) + ' HT', ratio: Math.round(ratio * 100) + ' %', portions: String(jour), mois: eur(cout * jour * 30, 0), economie: ecart * jour * 30 >= 1 ? eur(ecart * jour * 30, 0) : '' };
-}
-$('exemples').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  $('exemples').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  plat = b.value === 'vide' ? 'Mon plat' : b.textContent.replace(/^\S+\s/, '');
-  charger(b.value);
-});
-$('lignes').addEventListener('click', e => { if (e.target.closest('.x')) { e.target.closest('.ligne').remove(); afficherMien(); } });
-$('ajouter').addEventListener('click', () => { nouvelleLigne('oignon', 30); afficherMien(); });
-$('mien').addEventListener('input', e => {
-  if (e.target.id === 'mien-jour') $('mien-jour-val').textContent = e.target.value;
-  if (e.target.tagName === 'SELECT') e.target.parentNode.querySelector('.pkg').value = moyen(e.target.value).toFixed(2);
-  afficherMien();
-});
-// Détail par e-mail : formulaire Tally en fenêtre, le calcul passe en champs cachés (onglet en secours sans JS Tally)
-$('m-email').addEventListener('click', () => {
-  if (window.Tally) Tally.openPopup('2j4eBj', { layout: 'modal', width: 520, overlay: true, hiddenFields: resume });
-  else window.open('https://tally.so/r/2j4eBj?' + new URLSearchParams(resume), '_blank', 'noopener');
-});
-charger('kebab');
-
-afficher();
-</script>
-</body>
+<script src="assiette.js?v=mxj6ahm1"></script></body>
 </html>
