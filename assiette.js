@@ -16,7 +16,10 @@ function ligne(nom = '', g = '', prix = '') {
     + '<div class="u"><input class="g" inputmode="decimal" aria-label="Grammes par assiette"><span>g</span></div>'
     + '<div class="u"><input class="p" inputmode="decimal" aria-label="Votre prix au kilo" placeholder="votre prix"><span>€/kg</span></div>'
     + '<button class="x" type="button" aria-label="Retirer">×</button><div class="pro"></div>';
-  d.querySelector('.nom').value = nom; d.querySelector('.g').value = g; d.querySelector('.p').value = prix;
+  // Prix d'exemple en gris (placeholder) : sert au calcul tant que le resto n'a pas tapé le sien
+  const pe = d.querySelector('.p');
+  d.querySelector('.nom').value = nom; d.querySelector('.g').value = g;
+  pe.dataset.ex = prix; if (prix) pe.placeholder = num(prix).toFixed(2).replace('.', ',');
   d.querySelector('.x').onclick = () => { d.remove(); calc(); };
   L.appendChild(d);
 }
@@ -26,7 +29,8 @@ function calc() {
   let c = 0, eco = 0;
   const achats = [], detail = [], ticket = [];
   L.querySelectorAll('.ligne').forEach(d => {
-    const n = d.querySelector('.nom').value.trim(), g = num(d.querySelector('.g').value), p = num(d.querySelector('.p').value);
+    const pe = d.querySelector('.p'), saisi = pe.value.trim() !== '';
+    const n = d.querySelector('.nom').value.trim(), g = num(d.querySelector('.g').value), p = saisi ? num(pe.value) : num(pe.dataset.ex);
     const pr = d.querySelector('.pro');
     c += g / 1000 * p;
     if (n && g) {
@@ -34,13 +38,13 @@ function calc() {
       ticket.push('<div class="t-ligne"><span>' + esc(n.replace(/ \(.*\)$/, '')) + ' ' + g + ' g</span><span>' + eur(g / 1000 * p) + '</span></div>');
     }
     pr.innerHTML = '';
-    if (P[n] && p) {
+    if (P[n] && p && saisi) {
       const cher = p > P[n];
       pr.className = 'pro' + (cher ? ' cher' : '');
       pr.innerHTML = cher ? 'Vous pourriez le payer <b>' + eur(P[n]) + '/kg</b> au lieu de ' + eur(p) + ' (−' + Math.round((1 - P[n] / p) * 100) + ' %)'
         : '✓ Bon prix';
       if (cher) { eco += g / 1000 * (p - P[n]); achats.push(n + ' (je paie ' + eur(p) + '/kg)'); }
-    } else if (n && g && p && !P[n]) {
+    } else if (n && g && p && saisi && !P[n]) {
       // Viande, fromage, pain… : compté dans le coût, mais pas de prix pro à comparer (on ne livre que fruits et légumes)
       pr.className = 'pro hors';
       pr.textContent = 'Compté dans le coût · pas de comparaison (hors fruits et légumes)';
@@ -63,7 +67,7 @@ function calc() {
   $('eco-mois').textContent = mois + ' € de trop par mois';
   $('eco-detail').textContent = 'Soit ' + eur(eco) + ' de trop par assiette, pour ' + jours + ' assiette' + (jours > 1 ? 's' : '') + ' par jour (comparé au prix pro moyen du mois).';
   $('c-eco').innerHTML = eco >= 0.01 ? '<b>' + mois + ' € de trop</b> par mois' : 'Comparez vos prix';
-  const msg = "Bonjour, j'ai fait mon calcul sur Fiche & Marge. Je voudrais votre prix du jour pour : "
+  const msg = "Bonjour, j'ai fait mon calcul sur Coût Assiette. Je voudrais votre prix du jour pour : "
     + (achats.join(', ') || 'mes fruits et légumes') + '. Livraison à (code postal) : ';
   $('wa').href = $('c-wa').href = WA + encodeURIComponent(msg);
   resume = { plat, detail: detail.join('\n'), autres: eur(autres), vente: eur(vente) + ' TTC', cout: eur(c),
@@ -86,8 +90,8 @@ $('jour').addEventListener('input', () => { $('jour-n').value = $('jour').value;
 $('jour-n').addEventListener('input', () => { $('jour').value = Math.min(100, num($('jour-n').value)); });
 $('plus').onclick = () => { ligne(); calc(); L.lastChild.querySelector('.nom').focus(); };
 document.addEventListener('input', calc);
-// Détail par e-mail : formulaire Tally en fenêtre, le calcul passe en champs cachés (onglet en secours sans le script Tally)
-$('mail').onclick = () => {
+// « Recevoir une offre » : formulaire Tally en fenêtre, le calcul passe en champs cachés (onglet en secours sans le script Tally)
+$('offre').onclick = () => {
   if (window.Tally) Tally.openPopup(C.tally, { layout: 'modal', width: 520, overlay: true, hiddenFields: resume });
   else window.open('https://tally.so/r/' + C.tally + '?' + new URLSearchParams(resume), '_blank', 'noopener');
 };
