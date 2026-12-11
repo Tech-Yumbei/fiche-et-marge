@@ -91,6 +91,7 @@ $('jour-n').addEventListener('input', () => { $('jour').value = Math.min(100, nu
 $('plus').onclick = () => { ligne(); calc(); L.lastChild.querySelector('.nom').focus(); };
 document.addEventListener('input', calc);
 // « Recevoir une offre » : formulaire Tally en fenêtre, le calcul passe en champs cachés (onglet en secours sans le script Tally)
+document.querySelectorAll('[data-offre]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); $('offre').click(); }));
 $('offre').onclick = () => {
   if (window.Tally) Tally.openPopup(C.tally, { layout: 'modal', width: 520, overlay: true, hiddenFields: resume });
   else window.open('https://tally.so/r/' + C.tally + '?' + new URLSearchParams(resume), '_blank', 'noopener');
