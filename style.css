@@ -97,7 +97,7 @@ details p{margin:0 0 18px;color:var(--doux);line-height:1.6}
 .bandeau{background:var(--texte);color:#fff;padding:48px 0}
 .bandeau .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .bandeau h2{margin:0 0 6px;font-size:26px}.bandeau p{margin:0;color:#cbd5e1}
-.btn-wa.grand{margin:0;padding:15px 24px}
+.btn-wa.grand{margin:0;padding:13px 22px;width:auto;flex:none}
 /* Pied de page */
 .pied{border-top:1px solid var(--bord);padding:48px 0 24px;color:var(--doux);font-size:14px;text-align:left}
 .pied .wrap{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:32px}
