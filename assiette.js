@@ -1,7 +1,7 @@
 // Calculateur « Combien vous coûte votre assiette ? »
 // Coût = grammes / 1000 × prix payé au kilo ; économie = écart avec notre prix moyen du mois (fruits et légumes connus seulement)
 const C = JSON.parse(document.getElementById('donnees').textContent);
-const P = C.prix, WA = 'https://wa.me/' + C.whatsapp + '?text=';
+const P = C.prix;
 const $ = id => document.getElementById(id);
 const eur = v => v.toFixed(2).replace('.', ',') + ' €';
 const num = s => parseFloat(String(s).replace(',', '.')) || 0;
@@ -27,7 +27,7 @@ function ligne(nom = '', g = '', prix = '') {
 let resume = {}, plat = 'Kebab';
 function calc() {
   let c = 0, eco = 0;
-  const achats = [], detail = [], ticket = [];
+  const detail = [], ticket = [];
   L.querySelectorAll('.ligne').forEach(d => {
     const pe = d.querySelector('.p'), saisi = pe.value.trim() !== '';
     const n = d.querySelector('.nom').value.trim(), g = num(d.querySelector('.g').value), p = saisi ? num(pe.value) : num(pe.dataset.ex);
@@ -43,11 +43,11 @@ function calc() {
       pr.className = 'pro' + (cher ? ' cher' : '');
       pr.innerHTML = cher ? 'Vous pourriez le payer <b>' + eur(P[n]) + '/kg</b> au lieu de ' + eur(p) + ' (−' + Math.round((1 - P[n] / p) * 100) + ' %)'
         : '✓ Bon prix';
-      if (cher) { eco += g / 1000 * (p - P[n]); achats.push(n + ' (je paie ' + eur(p) + '/kg)'); }
+      if (cher) eco += g / 1000 * (p - P[n]);
     } else if (n && g && p && saisi && !P[n]) {
       // Viande, fromage, pain… : compté dans le coût, mais pas de prix pro à comparer (on ne livre que fruits et légumes)
       pr.className = 'pro hors';
-      pr.textContent = 'Compté dans le coût · pas de comparaison (hors fruits et légumes)';
+      pr.textContent = 'Compté dans le coût · retirez-le de « Le reste » s\'il y était déjà';
     }
   });
   const autres = num($('autres').value), vente = num($('vente').value), ht = vente / 1.1;
@@ -67,12 +67,10 @@ function calc() {
   $('eco-mois').textContent = mois + ' € de trop par mois';
   $('eco-detail').textContent = 'Soit ' + eur(eco) + ' de trop par assiette, pour ' + jours + ' assiette' + (jours > 1 ? 's' : '') + ' par jour (comparé au prix pro moyen du mois).';
   $('c-eco').innerHTML = eco >= 0.01 ? '<b>' + mois + ' € de trop</b> par mois' : 'Comparez vos prix';
-  const msg = "Bonjour, j'ai fait mon calcul sur Coût Assiette. Je voudrais votre prix du jour pour : "
-    + (achats.join(', ') || 'mes fruits et légumes') + '. Livraison à (code postal) : ';
-  $('wa').href = $('c-wa').href = WA + encodeURIComponent(msg);
   resume = { plat, detail: detail.join('\n'), autres: eur(autres), vente: eur(vente) + ' TTC', cout: eur(c),
     marge: eur(ht - c) + ' HT', ratio: ht ? ratio + ' %' : '', portions: String(jours),
     mois: Math.round(c * jours * 30) + ' €', economie: eco >= 0.01 ? mois + ' € par mois' : '' };
+  majForm();
 }
 
 function charger(k) {
@@ -90,10 +88,24 @@ $('jour').addEventListener('input', () => { $('jour-n').value = $('jour').value;
 $('jour-n').addEventListener('input', () => { $('jour').value = Math.min(100, num($('jour-n').value)); });
 $('plus').onclick = () => { ligne(); calc(); L.lastChild.querySelector('.nom').focus(); };
 document.addEventListener('input', calc);
-// « Recevoir une offre » : formulaire Tally en fenêtre, le calcul passe en champs cachés (onglet en secours sans le script Tally)
-document.querySelectorAll('[data-offre]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); $('offre').click(); }));
-$('offre').onclick = () => {
-  if (window.Tally) Tally.openPopup(C.tally, { layout: 'modal', width: 520, overlay: true, hiddenFields: resume });
-  else window.open('https://tally.so/r/' + C.tally + '?' + new URLSearchParams(resume), '_blank', 'noopener');
-};
+// Formulaire Tally intégré sous le ticket : le calcul passe en champs cachés dans l'adresse.
+// Rechargé (après une pause) quand le calcul change, sauf si le resto est en train de le remplir ou l'a envoyé.
+let envoye = false, attente;
+function majForm() {
+  clearTimeout(attente);
+  attente = setTimeout(() => {
+    const f = $('tally');
+    if (envoye || document.activeElement === f) return;
+    // shortcut: hauteur fixe en CSS (.offre-form iframe), à revoir si on ajoute des questions au formulaire
+    f.src = 'https://tally.so/embed/' + C.tally + '?hideTitle=1&transparentBackground=1&alignLeft=1&' + new URLSearchParams(resume);
+  }, 700);
+}
+addEventListener('message', e => {
+  if (e.origin !== 'https://tally.so' || typeof e.data !== 'string') return;
+  if (e.data.includes('"Tally.FormSubmitted"')) envoye = true;
+});
+// Boutons du menu et de la barre mobile : descendent jusqu'au formulaire
+document.querySelectorAll('[data-offre]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault(); $('offre-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}));
 charger('kebab');
