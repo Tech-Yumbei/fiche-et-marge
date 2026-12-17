@@ -66,7 +66,7 @@ function calc() {
   $('eco').hidden = eco < 0.01;
   $('eco-mois').textContent = mois + ' € de trop par mois';
   $('eco-detail').textContent = 'Soit ' + eur(eco) + ' de trop par assiette, pour ' + jours + ' assiette' + (jours > 1 ? 's' : '') + ' par jour (comparé au prix pro moyen du mois).';
-  $('c-eco').innerHTML = eco >= 0.01 ? '<b>' + mois + ' € de trop</b> par mois' : 'Comparez vos prix';
+  $('c-eco').innerHTML = eco >= 0.01 ? '<b>' + mois + ' € de trop</b> par mois' : 'Vous payez trop cher ?';
   resume = { plat, detail: detail.join('\n'), autres: eur(autres), vente: eur(vente) + ' TTC', cout: eur(c),
     marge: eur(ht - c) + ' HT', ratio: ht ? ratio + ' %' : '', portions: String(jours),
     mois: Math.round(c * jours * 30) + ' €', economie: eco >= 0.01 ? mois + ' € par mois' : '' };
